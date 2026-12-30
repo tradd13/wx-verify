@@ -1,0 +1,16 @@
+# Raw & cached meteorological data
+data/
+backups/
+*.grib2
+*.idx
+*.nc
+
+# Jupyter & Python caches
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.venv/
+
+# macOS & IDE clutter
+.DS_Store
+.vscode/

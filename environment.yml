@@ -1,0 +1,17 @@
+name: wx-verify
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - pandas
+  - xarray
+  - scipy
+  - matplotlib
+  - cartopy
+  - pyproj
+  - requests
+  - netcdf4
+  - cfgrib
+  - eccodes
+  - herbie-data
