@@ -1,13 +1,13 @@
 # wx-verify | IFS vs. AIFS precipitation forecasts over the Southern Plains
 
 
-**Where will at least an inch of rain fall in the next 24 hours?** I started wx-verify to see how well an AI model could answer that question compared with a physics-based model.
+**How accurate are AI models vs Physics based models?** I started wx-verify to see how well an AI model could answer that question compared with a physics-based model.
 
 I compared ECMWF’s Integrated Forecasting System (IFS) and Artificial Intelligence Forecasting System (AIFS) over the Southern Plains from May through December 2026. I checked both against NCEP’s Stage IV precipitation estimates.
 
-AIFS had lower overall error at every lead I tested. What stood out to me was how it did on Day 1. At 25 mm (about an inch), **AIFS recorded two fewer hits and 1,222 fewer false alarms than IFS.** Each model caught about 31.5% of the grid cells that reached that threshold.
+AIFS had lower overall error at every lead I tested. What stood out to me was how it did on Day 1. At 25 mm (about an inch), AIFS recorded two fewer hits and 1,222 fewer false alarms than IFS. Each model caught about 31.5% of the grid cells that reached that threshold.
 
-What I still want to know is how often the two models got the *same places* right.
+What I still want to know is how often the two models got the same places right.
 
 [Results](#results) · [September case study](#case-study) · [Data and methods](#data-and-methods) · [Run the code](#reproduce-the-analysis) · [What’s next](#next-steps)
 
@@ -19,7 +19,7 @@ The [daily CSV](results/daily_summary.csv) has one row per initialization, lead 
 
 ### Detecting heavy rain
 
-A **hit** means both the forecast and Stage IV reached 25 mm in the same cell over the same 24 hours. If only the forecast reached it, that’s a **false alarm**. If only Stage IV did, that’s a **miss**. The counts below are for individual grid cells on individual days. A single storm can cover hundreds of cells.
+For those who are interested, A hit means both the forecast and Stage IV reached 25 mm in the same cell over the same 24 hours. If only the forecast reached it, that’s a false alarm. If only Stage IV did, that’s a miss. The counts below are for individual grid cells on individual days. A single storm can cover hundreds of cells.
 
 The critical success index (CSI) combines hits, misses and false alarms into one score. Higher is better.
 
@@ -31,11 +31,11 @@ The critical success index (CSI) combines hits, misses and false alarms into one
 | Day 6 | 485 | 514 | 2,085 | 595 | 0.0765 | 0.1060 |
 | Day 7 | 1,074 | 757 | 5,634 | 1,862 | 0.0818 | 0.0810 |
 
-On **Day 1**, Stage IV reached 25 mm in 7,596 grid-cell observations. With almost identical hit counts, AIFS earned its higher CSI by cutting false alarms by 52%.
+On Day 1, Stage IV reached 25 mm in 7,596 grid-cell observations. With almost identical hit counts, AIFS earned its higher CSI by cutting false alarms by 52%.
 
-On **Day 5**, AIFS gained on both counts, with 175 more hits and 1,902 fewer false alarms than IFS.
+On Day 5, AIFS gained on both counts, with 175 more hits and 1,902 fewer false alarms than IFS.
 
-By **Day 7**, the CSI scores were nearly identical. IFS detected 14.34% of the cells that reached 25 mm, compared with 10.11% for AIFS. IFS also had a higher false alarm ratio. Of the cells where it forecast heavy rain, 83.99% fell short of 25 mm, compared with 71.10% for AIFS.
+By Day 7, the CSI scores were nearly identical. IFS detected 14.34% of the cells that reached 25 mm, compared with 10.11% for AIFS. IFS also had a higher false alarm ratio. Of the cells where it forecast heavy rain, 83.99% fell short of 25 mm, compared with 71.10% for AIFS.
 
 Across all four thresholds and five leads, AIFS had the higher CSI in 18 of 20 comparisons. IFS was slightly ahead at 0.25 mm on Day 3 and 25 mm on Day 7. I haven’t tested whether those small differences would hold up with a different set of storms.
 
@@ -127,7 +127,7 @@ Each forecast covers a single 24-hour period. For example, Day 3 measures rain t
 | Day 6 | 120–144 | May 21 – Dec 26 | 92 | 124,476 |
 | Day 7 | 144–168 | May 22 – Dec 26 | 214 | 289,542 |
 
-**Day 6 covers just two stretches of the year.** The available forecasts were initialized from May 15 through July 10 and from November 16 through December 20. The daily CSV shows which dates are missing, but it doesn’t say why.
+Day 6 covers just two stretches of the year. The available forecasts were initialized from May 15 through July 10 and from November 16 through December 20. The daily CSV shows which dates are missing, but it doesn’t say why.
 
 Days 1, 3, 5 and 7 share 207 valid dates. Adding Day 6 brings that down to 89. The results above use every available pair at each lead, so differences between leads can partly reflect which storms made it into each sample.
 
@@ -166,7 +166,7 @@ conda activate wx-verify
 
 The [Conda environment](environment.yml) uses Python 3.12. For a small test, start with a fresh clone and set `N_DAYS = 3` and `LEAD_DAYS = [1]` in [01_fetch_data.py](src/01_fetch_data.py). Pick a start date with both forecasts and Stage IV available. The full configuration requests 1,120 combinations of initialization date and lead.
 
-> **Use a separate clone for test runs.** The scripts overwrite the CSVs and figures. The verification script also reads all matching cached files, even if you shorten the date range later.
+> Use a separate clone for test runs. The scripts overwrite the CSVs and figures. The verification script also reads all matching cached files, even if you shorten the date range later.
 
 ```bash
 python src/01_fetch_data.py
