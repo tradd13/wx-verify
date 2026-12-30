@@ -1,6 +1,5 @@
 # wx-verify | IFS vs. AIFS precipitation forecasts over the Southern Plains
 
-[Tradd (@tradd13)](https://github.com/tradd13) · Independent undergraduate research · Meteorology, University of Oklahoma
 
 **Where will at least an inch of rain fall in the next 24 hours?** I started wx-verify to see how well an AI model could answer that question compared with a physics-based model.
 
