@@ -1,6 +1,6 @@
 # Southern Plains Precipitation Verification: ECMWF IFS vs. AIFS
 
-Around a 228-day operational precip verification study comparing ECMWF's physics-based **IFS** against its AI-based **AIFS** across the Southern Plains (`30°N–38°N`, `103°W–93°W`) for **May 15 – Dec 25, 2026** 12Z initializations ; Lead Days 1, 3, 5, 6(n=92) and 7
+Around a 218-day operational precip verification study comparing ECMWF's physics-based **IFS** against its AI-based **AIFS** across the Southern Plains (`30°N–38°N`, `103°W–93°W`) for **May 15 – Dec 25, 2026** 12Z initializations ; Lead Days 1, 3, 5, 6(n=92) and 7
 
 ## Summary
 
