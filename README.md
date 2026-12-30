@@ -1,6 +1,5 @@
 # wx-verify | Southern Plains precipitation forecasts from IFS and AIFS
 
-[Tradd (@tradd13)](https://github.com/tradd13) · Independent undergraduate research · Meteorology, University of Oklahoma
 
 **Does lower overall forecast error mean better predictions of heavy rain?** This study compares 24-hour precipitation forecasts from ECMWF’s physics-based Integrated Forecasting System (IFS) and AI-based Artificial Intelligence Forecasting System (AIFS) against NCEP Stage IV precipitation estimates.
 
